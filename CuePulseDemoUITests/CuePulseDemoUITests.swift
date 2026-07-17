@@ -1,6 +1,7 @@
 import XCTest
 
 final class CuePulseDemoUITests: XCTestCase {
+    @MainActor
     func testSequentialPlaybackRemainsScrollable() {
         let app = XCUIApplication()
         app.launch()
@@ -22,5 +23,17 @@ final class CuePulseDemoUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["cue-ready"].waitForExistence(timeout: 2))
         XCTAssertTrue(app.buttons["cue-ready"].isHittable)
+
+        palette.swipeUp()
+        palette.swipeUp()
+
+        let examples = app.descendants(matching: .any)["swift-examples"]
+        XCTAssertTrue(examples.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["CuePulse.play(.sparkle)"].exists)
+
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "iPhone 6.9 Swift Examples"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 }

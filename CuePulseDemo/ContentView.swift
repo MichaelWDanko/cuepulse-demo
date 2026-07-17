@@ -1,10 +1,12 @@
 import CuePulse
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @State private var hapticsEnabled = true
     @State private var activeCue: Cue?
     @State private var isPlayingAll = false
+    @State private var selectedCue: Cue = .success
 
     private let columns = [
         GridItem(.flexible(), spacing: 12),
@@ -33,6 +35,10 @@ struct ContentView: View {
                             }
                         }
                     }
+
+                    SwiftExamples(cue: selectedCue)
+
+                    about
 
                     Text("Haptics require a supported physical iPhone. The simulator safely plays sound only.")
                         .font(.footnote)
@@ -98,6 +104,7 @@ struct ContentView: View {
     }
 
     private func play(_ cue: Cue) {
+        selectedCue = cue
         activeCue = cue
         trigger(cue)
 
@@ -125,6 +132,89 @@ struct ContentView: View {
 
     private func trigger(_ cue: Cue) {
         CuePulse.play(cue, haptic: hapticsEnabled)
+    }
+
+    private var about: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("About CuePulse")
+                .font(.title2.bold())
+            Text("A native Swift sound and haptic palette for prototyping clear interaction feedback.")
+                .foregroundStyle(.secondary)
+            HStack(spacing: 18) {
+                Link("Package", destination: URL(string: "https://github.com/MichaelWDanko/cuepulse")!)
+                Link("Website", destination: URL(string: "https://cuepulse.michaelwdanko.com")!)
+                Link("Privacy", destination: URL(string: "https://cuepulse.michaelwdanko.com/privacy.html")!)
+            }
+            .font(.subheadline.weight(.semibold))
+            Text("Based on the original Cuelume sound palette by Daniel Belyi. CuePulse and Cuelume are available under the MIT License.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+private struct SwiftExamples: View {
+    let cue: Cue
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Swift examples")
+                    .font(.title2.bold())
+                Text("Tap a cue above to update these examples.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            CodeExample(title: "Sound only", code: "CuePulse.play(.\(cue.rawValue))")
+            CodeExample(title: "Haptic only", code: "CuePulse.haptic(.\(cue.rawValue))")
+            CodeExample(title: "Sound + haptic", code: "CuePulse.play(.\(cue.rawValue), haptic: true)")
+
+            Text("Add `import CuePulse` at the top of your Swift file.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .accessibilityIdentifier("swift-examples")
+    }
+}
+
+private struct CodeExample: View {
+    let title: String
+    let code: String
+    @State private var copied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                Button {
+                    UIPasteboard.general.string = "import CuePulse\n\n\(code)"
+                    copied = true
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        copied = false
+                    }
+                } label: {
+                    Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                        .font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.borderless)
+            }
+            Text(code)
+                .font(.system(.footnote, design: .monospaced))
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(Color.black.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+        }
     }
 }
 

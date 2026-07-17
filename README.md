@@ -1,6 +1,6 @@
-# CuePulse iOS Demo
+# CuePulse for iOS
 
-A lightweight SwiftUI test app for running all fourteen CuePulse sounds and haptics on a physical iPhone.
+A lightweight SwiftUI companion for previewing all fourteen CuePulse sounds and haptics, then copying their Swift integration examples.
 
 The Xcode project resolves the public CuePulse `1.0.1` package from GitHub, exactly as an external application would.
 

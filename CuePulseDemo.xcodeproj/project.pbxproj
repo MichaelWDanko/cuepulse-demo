@@ -10,6 +10,7 @@
 		0CD3C206B52FDEE496ED284B /* CuePulseDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CB7F54D16AAE55860EB31D /* CuePulseDemoUITests.swift */; };
 		296371BC3AC9E52EF8E52646 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DEACF985365151E65528FD04 /* Assets.xcassets */; };
 		91D9412DEB5596BCA0273F74 /* CuePulseDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5598A3684E21C56278F738E5 /* CuePulseDemoApp.swift */; };
+		9846D24DFCBFAD399E6D6595 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ED454550020656FCCEE05F85 /* PrivacyInfo.xcprivacy */; };
 		BA5B907E4CA589B0FDF94150 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F1EED12A88462B263EFD47 /* ContentView.swift */; };
 		F9F5F23FFD19FDF7406EC1D5 /* CueMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40187EB1C081CC61BD484E50 /* CueMetadata.swift */; };
 		FD3EAB8E0F54EB1DD55A4953 /* CuePulse in Frameworks */ = {isa = PBXBuildFile; productRef = B747BD0737C726CEAEB0CDB3 /* CuePulse */; };
@@ -32,6 +33,7 @@
 		62F1EED12A88462B263EFD47 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DEACF985365151E65528FD04 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ED13F5BED1A5CEA71ABAFC34 /* CuePulseDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CuePulseDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED454550020656FCCEE05F85 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		FB80CEEA875D0B017DFAA9B1 /* CuePulseDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CuePulseDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -71,6 +73,7 @@
 				62F1EED12A88462B263EFD47 /* ContentView.swift */,
 				40187EB1C081CC61BD484E50 /* CueMetadata.swift */,
 				5598A3684E21C56278F738E5 /* CuePulseDemoApp.swift */,
+				ED454550020656FCCEE05F85 /* PrivacyInfo.xcprivacy */,
 			);
 			path = CuePulseDemo;
 			sourceTree = "<group>";
@@ -172,6 +175,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				296371BC3AC9E52EF8E52646 /* Assets.xcassets in Resources */,
+				9846D24DFCBFAD399E6D6595 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -269,21 +273,27 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PD8DBCPLQ4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = CuePulse;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemo;
-				PRODUCT_NAME = "CuePulse Demo";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulse;
+				PRODUCT_MODULE_NAME = CuePulseApp;
+				PRODUCT_NAME = CuePulse;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
@@ -360,7 +370,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemoUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseUITests;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -378,7 +388,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemoUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseUITests;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -392,21 +402,27 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PD8DBCPLQ4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = CuePulse;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemo;
-				PRODUCT_NAME = "CuePulse Demo";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulse;
+				PRODUCT_MODULE_NAME = CuePulseApp;
+				PRODUCT_NAME = CuePulse;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};

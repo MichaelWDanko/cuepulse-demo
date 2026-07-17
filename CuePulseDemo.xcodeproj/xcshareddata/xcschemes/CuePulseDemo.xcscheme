@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "32184A9C4521A9B757BED7E5"
-               BuildableName = "CuePulse Demo.app"
+               BuildableName = "CuePulse.app"
                BlueprintName = "CuePulseDemo"
                ReferencedContainer = "container:CuePulseDemo.xcodeproj">
             </BuildableReference>
@@ -31,7 +31,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "32184A9C4521A9B757BED7E5"
-            BuildableName = "CuePulse Demo.app"
+            BuildableName = "CuePulse.app"
             BlueprintName = "CuePulseDemo"
             ReferencedContainer = "container:CuePulseDemo.xcodeproj">
          </BuildableReference>
@@ -64,7 +64,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "32184A9C4521A9B757BED7E5"
-            BuildableName = "CuePulse Demo.app"
+            BuildableName = "CuePulse.app"
             BlueprintName = "CuePulseDemo"
             ReferencedContainer = "container:CuePulseDemo.xcodeproj">
          </BuildableReference>
@@ -81,7 +81,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "32184A9C4521A9B757BED7E5"
-            BuildableName = "CuePulse Demo.app"
+            BuildableName = "CuePulse.app"
             BlueprintName = "CuePulseDemo"
             ReferencedContainer = "container:CuePulseDemo.xcodeproj">
          </BuildableReference>
