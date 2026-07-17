@@ -1,0 +1,53 @@
+name: CuePulseDemo
+options:
+  bundleIdPrefix: com.michaelwdanko
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  CuePulse:
+    url: https://github.com/MichaelWDanko/cuepulse.git
+    from: 1.0.1
+targets:
+  CuePulseDemo:
+    type: application
+    platform: iOS
+    sources:
+      - CuePulseDemo
+    dependencies:
+      - package: CuePulse
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michaelwdanko.CuePulseDemo
+        PRODUCT_NAME: CuePulse Demo
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: PD8DBCPLQ4
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: CuePulse
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SUPPORTS_MACCATALYST: NO
+  CuePulseDemoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - CuePulseDemoUITests
+    dependencies:
+      - target: CuePulseDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michaelwdanko.CuePulseDemoUITests
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CuePulseDemo:
+    build:
+      targets:
+        CuePulseDemo: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - CuePulseDemoUITests

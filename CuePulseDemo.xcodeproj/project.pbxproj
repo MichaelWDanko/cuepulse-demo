@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0CD3C206B52FDEE496ED284B /* CuePulseDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CB7F54D16AAE55860EB31D /* CuePulseDemoUITests.swift */; };
+		296371BC3AC9E52EF8E52646 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DEACF985365151E65528FD04 /* Assets.xcassets */; };
+		91D9412DEB5596BCA0273F74 /* CuePulseDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5598A3684E21C56278F738E5 /* CuePulseDemoApp.swift */; };
+		BA5B907E4CA589B0FDF94150 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F1EED12A88462B263EFD47 /* ContentView.swift */; };
+		F9F5F23FFD19FDF7406EC1D5 /* CueMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40187EB1C081CC61BD484E50 /* CueMetadata.swift */; };
+		FD3EAB8E0F54EB1DD55A4953 /* CuePulse in Frameworks */ = {isa = PBXBuildFile; productRef = B747BD0737C726CEAEB0CDB3 /* CuePulse */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		32CF2A9447E46D3D40D336F4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C8CA4877D30CD006C4A8D791 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32184A9C4521A9B757BED7E5;
+			remoteInfo = CuePulseDemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		25CB7F54D16AAE55860EB31D /* CuePulseDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuePulseDemoUITests.swift; sourceTree = "<group>"; };
+		40187EB1C081CC61BD484E50 /* CueMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CueMetadata.swift; sourceTree = "<group>"; };
+		5598A3684E21C56278F738E5 /* CuePulseDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuePulseDemoApp.swift; sourceTree = "<group>"; };
+		62F1EED12A88462B263EFD47 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DEACF985365151E65528FD04 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ED13F5BED1A5CEA71ABAFC34 /* CuePulseDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CuePulseDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB80CEEA875D0B017DFAA9B1 /* CuePulseDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CuePulseDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		71EF8AAC1EEE11C909F83E8F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD3EAB8E0F54EB1DD55A4953 /* CuePulse in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2E4B3C16ED74BD52FA69020A /* CuePulseDemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				25CB7F54D16AAE55860EB31D /* CuePulseDemoUITests.swift */,
+			);
+			path = CuePulseDemoUITests;
+			sourceTree = "<group>";
+		};
+		BC1E3F859FA098FCFB40A100 = {
+			isa = PBXGroup;
+			children = (
+				CD3ADE34C45999BFBF703A8F /* CuePulseDemo */,
+				2E4B3C16ED74BD52FA69020A /* CuePulseDemoUITests */,
+				D99C94A778631EE78C07F2BE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CD3ADE34C45999BFBF703A8F /* CuePulseDemo */ = {
+			isa = PBXGroup;
+			children = (
+				DEACF985365151E65528FD04 /* Assets.xcassets */,
+				62F1EED12A88462B263EFD47 /* ContentView.swift */,
+				40187EB1C081CC61BD484E50 /* CueMetadata.swift */,
+				5598A3684E21C56278F738E5 /* CuePulseDemoApp.swift */,
+			);
+			path = CuePulseDemo;
+			sourceTree = "<group>";
+		};
+		D99C94A778631EE78C07F2BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ED13F5BED1A5CEA71ABAFC34 /* CuePulseDemo.app */,
+				FB80CEEA875D0B017DFAA9B1 /* CuePulseDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		222DE83007DDD21981C7B5D1 /* CuePulseDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BD41D5EF0EADFE18BAE18F /* Build configuration list for PBXNativeTarget "CuePulseDemoUITests" */;
+			buildPhases = (
+				D1B37656EE48D977DFC31504 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A0CA9D586F32699B22568B6 /* PBXTargetDependency */,
+			);
+			name = CuePulseDemoUITests;
+			packageProductDependencies = (
+			);
+			productName = CuePulseDemoUITests;
+			productReference = FB80CEEA875D0B017DFAA9B1 /* CuePulseDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		32184A9C4521A9B757BED7E5 /* CuePulseDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B6469BE74DC404B603737AB /* Build configuration list for PBXNativeTarget "CuePulseDemo" */;
+			buildPhases = (
+				3053AFF0572BA8D4124A74D1 /* Sources */,
+				9563E79EC7144F3937304AD2 /* Resources */,
+				71EF8AAC1EEE11C909F83E8F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CuePulseDemo;
+			packageProductDependencies = (
+				B747BD0737C726CEAEB0CDB3 /* CuePulse */,
+			);
+			productName = CuePulseDemo;
+			productReference = ED13F5BED1A5CEA71ABAFC34 /* CuePulseDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C8CA4877D30CD006C4A8D791 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					222DE83007DDD21981C7B5D1 = {
+						TestTargetID = 32184A9C4521A9B757BED7E5;
+					};
+					32184A9C4521A9B757BED7E5 = {
+						DevelopmentTeam = PD8DBCPLQ4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D642EBB74B3460B642280061 /* Build configuration list for PBXProject "CuePulseDemo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BC1E3F859FA098FCFB40A100;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6F3AB5D20E4120B74B6FB819 /* XCRemoteSwiftPackageReference "cuepulse" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				32184A9C4521A9B757BED7E5 /* CuePulseDemo */,
+				222DE83007DDD21981C7B5D1 /* CuePulseDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9563E79EC7144F3937304AD2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				296371BC3AC9E52EF8E52646 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3053AFF0572BA8D4124A74D1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA5B907E4CA589B0FDF94150 /* ContentView.swift in Sources */,
+				F9F5F23FFD19FDF7406EC1D5 /* CueMetadata.swift in Sources */,
+				91D9412DEB5596BCA0273F74 /* CuePulseDemoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1B37656EE48D977DFC31504 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CD3C206B52FDEE496ED284B /* CuePulseDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2A0CA9D586F32699B22568B6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32184A9C4521A9B757BED7E5 /* CuePulseDemo */;
+			targetProxy = 32CF2A9447E46D3D40D336F4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		473F82B03E186383A2005E42 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		516E9AD6E685637C29874931 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = PD8DBCPLQ4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CuePulse;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemo;
+				PRODUCT_NAME = "CuePulse Demo";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		592BB540F4F784EE42EB6A63 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		75463C3D291990D140C7AE34 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CuePulseDemo;
+			};
+			name = Debug;
+		};
+		87C83A3443C97D72D40F3E87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CuePulseDemo;
+			};
+			name = Release;
+		};
+		C1FFD24AD5F9C3961334C039 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = PD8DBCPLQ4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CuePulse;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelwdanko.CuePulseDemo;
+				PRODUCT_NAME = "CuePulse Demo";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9B6469BE74DC404B603737AB /* Build configuration list for PBXNativeTarget "CuePulseDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1FFD24AD5F9C3961334C039 /* Debug */,
+				516E9AD6E685637C29874931 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D642EBB74B3460B642280061 /* Build configuration list for PBXProject "CuePulseDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				592BB540F4F784EE42EB6A63 /* Debug */,
+				473F82B03E186383A2005E42 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E1BD41D5EF0EADFE18BAE18F /* Build configuration list for PBXNativeTarget "CuePulseDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75463C3D291990D140C7AE34 /* Debug */,
+				87C83A3443C97D72D40F3E87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6F3AB5D20E4120B74B6FB819 /* XCRemoteSwiftPackageReference "cuepulse" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/MichaelWDanko/cuepulse.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B747BD0737C726CEAEB0CDB3 /* CuePulse */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6F3AB5D20E4120B74B6FB819 /* XCRemoteSwiftPackageReference "cuepulse" */;
+			productName = CuePulse;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C8CA4877D30CD006C4A8D791 /* Project object */;
+}

@@ -1,0 +1,175 @@
+import CuePulse
+import SwiftUI
+
+struct ContentView: View {
+    @State private var hapticsEnabled = true
+    @State private var activeCue: Cue?
+    @State private var isPlayingAll = false
+
+    private let columns = [
+        GridItem(.flexible(), spacing: 12),
+        GridItem(.flexible(), spacing: 12),
+    ]
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [Color.blue.opacity(0.12), Color.purple.opacity(0.10), Color(.systemBackground)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            ScrollView {
+                VStack(spacing: 24) {
+                    header
+                    hapticsToggle
+                    playAllButton
+
+                    LazyVGrid(columns: columns, spacing: 12) {
+                        ForEach(Cue.allCases, id: \.self) { cue in
+                            CueCard(cue: cue, isActive: activeCue == cue) {
+                                play(cue)
+                            }
+                        }
+                    }
+
+                    Text("Haptics require a supported physical iPhone. The simulator safely plays sound only.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 24)
+            }
+            .accessibilityIdentifier("cue-palette")
+        }
+    }
+
+    private var header: some View {
+        VStack(spacing: 12) {
+            Image("CuePulseMark")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 64, height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .shadow(color: .purple.opacity(0.25), radius: 16, y: 8)
+
+            VStack(spacing: 4) {
+                Text("CuePulse")
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                Text("Small sounds. Clear interactions.")
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("CuePulse. Small sounds. Clear interactions.")
+    }
+
+    private var hapticsToggle: some View {
+        Toggle(isOn: $hapticsEnabled) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Haptics")
+                    .font(.headline)
+                Text("Add the matching tactile pattern")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .tint(.indigo)
+        .padding(14)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private var playAllButton: some View {
+        Button {
+            Task { await playAll() }
+        } label: {
+            Label(isPlayingAll ? "Playing…" : "Play all cues", systemImage: "play.fill")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(.indigo)
+        .disabled(isPlayingAll)
+    }
+
+    private func play(_ cue: Cue) {
+        activeCue = cue
+        trigger(cue)
+
+        Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            if activeCue == cue { activeCue = nil }
+        }
+    }
+
+    @MainActor
+    private func playAll() async {
+        guard !isPlayingAll else { return }
+        isPlayingAll = true
+        defer {
+            isPlayingAll = false
+            activeCue = nil
+        }
+
+        for cue in Cue.allCases {
+            activeCue = cue
+            trigger(cue)
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    private func trigger(_ cue: Cue) {
+        CuePulse.play(cue, haptic: hapticsEnabled)
+    }
+}
+
+private struct CueCard: View {
+    let cue: Cue
+    let isActive: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Image(systemName: cue.symbol)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(isActive ? .white : .indigo)
+                        .frame(width: 42, height: 42)
+                        .background(isActive ? Color.indigo : Color.indigo.opacity(0.12), in: Circle())
+
+                    Spacer()
+
+                    Image(systemName: "play.circle.fill")
+                        .foregroundStyle(isActive ? Color.indigo : Color.secondary.opacity(0.45))
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(cue.title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(cue.character)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
+            .padding(14)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(isActive ? Color.indigo : Color.primary.opacity(0.08), lineWidth: isActive ? 2 : 1)
+            }
+            .shadow(color: .black.opacity(0.04), radius: 8, y: 4)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Play \(cue.title) cue")
+        .accessibilityIdentifier("cue-\(cue.rawValue)")
+    }
+}

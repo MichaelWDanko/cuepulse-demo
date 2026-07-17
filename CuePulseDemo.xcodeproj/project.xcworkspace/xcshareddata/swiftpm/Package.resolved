@@ -1,0 +1,15 @@
+{
+  "originHash" : "8bfc88d1ccf09f32e1a18e907183a3e95272acf467bc584c7a50483c4f5abff6",
+  "pins" : [
+    {
+      "identity" : "cuepulse",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/MichaelWDanko/cuepulse.git",
+      "state" : {
+        "revision" : "cab146f3113c9bcbc5f737d16cf08fe72e5321fc",
+        "version" : "1.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}
