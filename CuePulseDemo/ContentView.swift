@@ -3,15 +3,17 @@ import SwiftUI
 import UIKit
 
 struct ContentView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var hapticsEnabled = true
     @State private var activeCue: Cue?
     @State private var isPlayingAll = false
     @State private var selectedCue: Cue = .success
 
-    private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12),
-    ]
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 12),
+              count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         ZStack {
@@ -50,6 +52,12 @@ struct ContentView: View {
                 .padding(.vertical, 24)
             }
             .accessibilityIdentifier("cue-palette")
+        }
+        .task(id: isPlayingAll) {
+            if isPlayingAll { await playAll() }
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase != .active { isPlayingAll = false }
         }
     }
 
@@ -91,7 +99,7 @@ struct ContentView: View {
 
     private var playAllButton: some View {
         Button {
-            Task { await playAll() }
+            isPlayingAll = true
         } label: {
             Label(isPlayingAll ? "Playing…" : "Play all cues", systemImage: "play.fill")
                 .font(.headline)
@@ -101,6 +109,7 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .tint(.indigo)
         .disabled(isPlayingAll)
+        .accessibilityIdentifier("play-all-cues")
     }
 
     private func play(_ cue: Cue) {
@@ -116,17 +125,20 @@ struct ContentView: View {
 
     @MainActor
     private func playAll() async {
-        guard !isPlayingAll else { return }
-        isPlayingAll = true
         defer {
             isPlayingAll = false
             activeCue = nil
         }
 
         for cue in Cue.allCases {
+            guard !Task.isCancelled, scenePhase == .active else { return }
             activeCue = cue
             trigger(cue)
-            try? await Task.sleep(for: .milliseconds(500))
+            do {
+                try await Task.sleep(for: .milliseconds(500))
+            } catch {
+                return
+            }
         }
     }
 
